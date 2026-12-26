@@ -119,6 +119,17 @@ class WindowTests(unittest.TestCase):
         self.assertEqual(self.office.start_minute, 9 * 60)
         self.assertEqual(self.office.end_minute, 18 * 60)
 
+    def test_numeric_days_in_complete_windows(self):
+        office = clock.parse_window("0-4 09:00-18:00")
+        self.assertEqual(office.days, self.office.days)
+        night = clock.parse_window("4,6 23:00-08:00")
+        self.assertTrue(night.covers(at(2026, 11, 28, 7)))  # Saturday after Friday
+        self.assertFalse(night.covers(at(2026, 11, 29, 7)))
+
+    def test_bad_numeric_days_are_skipped(self):
+        self.assertIsNone(clock.parse_window("0-7 09:00-18:00"))
+        self.assertIsNone(clock.parse_window("² 09:00-18:00"))
+
     def test_inside_on_weekday(self):
         self.assertTrue(self.office.covers(at(2026, 11, 24, 10, 0)))  # Tuesday
 

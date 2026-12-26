@@ -63,5 +63,6 @@ config_schema:
       Named recurring intervals as a JSON list. Each entry:
       {"name": "Office hours", "when": "Mon-Fri 09:00-18:00", "note": "people
       are working: no deploys until it is quiet"}. `when` accepts Mon-Fri /
-      пн-пт / sat,sun / daily / 0-4 plus one time range, e.g. "23:00-08:00" for
-      a window that wraps midnight. Manage from chat with /time-context.
+      пн-пт / sat,sun / daily / 0-4 (Monday is 0, Sunday is 6) plus one time
+      range, e.g. "23:00-08:00" for a window that wraps midnight.
+      Manage from chat with /time-context.

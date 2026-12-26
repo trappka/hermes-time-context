@@ -85,8 +85,10 @@ plugins:
 ```
 
 `when` accepts `Mon-Fri` / `пн-пт` / `sat,sun` / `daily` / `0-4`, English or Russian day names,
-and one time range. A range that wraps midnight (`23:00-08:00`) belongs to the day it starts on,
-so it covers the early morning. Malformed entries are skipped, never fatal.
+and one time range. Numeric days run from Monday (0) to Sunday (6), so
+`0-4 09:00-18:00` is the same as `Mon-Fri 09:00-18:00`. A range that wraps midnight
+(`23:00-08:00`) belongs to the day it starts on, so it covers the early morning.
+Malformed entries are skipped, never fatal.
 
 Manage them from chat:
 

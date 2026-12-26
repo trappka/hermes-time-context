@@ -128,7 +128,7 @@ class CommandTests(unittest.TestCase):
 
     def test_added_window_is_injected_next_turn(self):
         ctx = self.ctx()
-        self.run_cmd(ctx, "add Night | 00:00-23:59 | owner may be asleep")
+        self.run_cmd(ctx, "add Night | 0-6 00:00-24:00 | owner may be asleep")
         result = ctx.hooks["pre_llm_call"][0](session_id="s", conversation_history=[])
         self.assertIn('Окно: "Night"', result["context"])
 

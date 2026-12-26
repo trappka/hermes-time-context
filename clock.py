@@ -241,7 +241,7 @@ class Window:
 
 _TIME_RE = re.compile(r"^(?P<h>\d{1,2})(?:[:.](?P<m>\d{2}))?$")
 _WHEN_RE = re.compile(
-    r"^\s*(?:(?P<days>[^\d]+?)\s+)?"
+    r"^\s*(?:(?P<days>.+?)\s+)?"
     r"(?P<start>\d{1,2}(?:[:.]\d{2})?)"
     r"\s*[-–—]\s*"
     r"(?P<end>\d{1,2}(?:[:.]\d{2})?)"
@@ -300,8 +300,11 @@ def _day_index(token: str) -> Optional[int]:
     if not token:
         return None
     if token.isdigit():
-        value = int(token)
-        return value % 7 if 0 <= value <= 6 else None
+        try:
+            value = int(token)
+        except ValueError:
+            return None
+        return value if 0 <= value <= 6 else None
     return _DAY_TOKENS.get(token)
 
 
